@@ -6,8 +6,8 @@ from keras.layers import Conv2D, MaxPooling2D, Flatten, Dense, Dropout
 (features_train, labels_train), (features_test, labels_test) = mnist.load_data()
 pixel_width=28
 pixel_length=28
-batch_size=8
-epochs=1
+batch_size=32
+epochs=10
 # Reshape the data to fit the model
 features_train=features_train.reshape(features_train.shape[0],pixel_width,pixel_length,1)
 features_test=features_test.reshape(features_test.shape[0],pixel_width,pixel_length,1)
@@ -49,10 +49,10 @@ model.add(Conv2D(32, kernel_size=(3, 3), activation='relu', input_shape=input_sh
 model.add(MaxPooling2D(pool_size=(2, 2)))
 # Add a dropout layer to prevent overfitting 
 #regularization is a technique used to prevent overfitting in machine learning models. Overfitting occurs when a model learns the training data too well, including its noise and outliers, which can lead to poor performance on new, unseen data. Regularization techniques help to reduce the complexity of the model and improve its generalization ability.
-#its a regularization technique that randomly sets a fraction of the input units to 0 at each update during training time, which helps prevent overfitting. In this case, 30% of the input units will be dropped out.
+#its a regularization technique that randomly sets a fraction of the input units to 0 at each update during training time, which helps prevent overfitting. In this case, 25% of the input units will be dropped out.
 model.add(Conv2D(64, kernel_size=(3, 3), activation='relu'))
 model.add(MaxPooling2D(pool_size=(2, 2)))
-model.add(Dropout(0.30))
+model.add(Dropout(0.25))
 
 # convert the 2D output from the convolutional layers to one-dimensional output for the fully connected layers
 #this layer flattens the output from the previous layers into a one-dimensional vector, which can then be fed into the fully connected layers of the model.
